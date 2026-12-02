@@ -1,4 +1,5 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { endSession } from "../auth";
 import {
   House,
   ScanLine,
@@ -19,6 +20,13 @@ const tabs = [
 ];
 
 export default function TOPSLayout() {
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    endSession();
+    navigate("/login", { replace: true });
+  };
+
   return (
     <div className="tops-shell">
       <div className="tops-layout">
@@ -32,7 +40,7 @@ export default function TOPSLayout() {
               <p className="tops-sub">TOPS Field Officer</p>
             </div>
           </div>
-          <button className="tops-logout" title="Log out">
+          <button className="tops-logout" title="Log out" onClick={handleLogout}>
             <LogOut size={20} />
           </button>
         </header>

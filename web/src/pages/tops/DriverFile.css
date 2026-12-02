@@ -1,0 +1,165 @@
+.df-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.df-loading {
+  padding: 40px 0;
+  text-align: center;
+  color: #64748b;
+}
+
+/* BIG STATUS AT THE TOP */
+.df-banner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 14px;
+  color: #fff;
+}
+
+.df-ok {
+  background: #15803d;
+}
+
+.df-warn {
+  background: #b45309;
+}
+
+.df-bad {
+  background: #b91c1c;
+}
+
+.df-banner-title {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+}
+
+.df-banner-text {
+  margin: 2px 0 0;
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+/* CARDS */
+.df-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.df-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.df-name {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.df-remarks {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+.df-details {
+  margin: 12px 0 0;
+}
+
+.df-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid #f1f5f9;
+  font-size: 14px;
+}
+
+.df-row dt {
+  color: #64748b;
+}
+
+.df-row dd {
+  margin: 0;
+  font-weight: 600;
+  color: #0f172a;
+  text-align: right;
+  word-break: break-all;
+}
+
+.df-pill {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fee2e2;
+  color: #b91c1c;
+  letter-spacing: 0;
+}
+
+.df-muted {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.df-violations {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.df-violations li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid #f1f5f9;
+  font-size: 14px;
+}
+
+.df-status {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* BUTTONS */
+.df-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+  color: #0f172a;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.df-btn-danger {
+  background: #b91c1c;
+  border-color: #b91c1c;
+  color: #fff;
+}

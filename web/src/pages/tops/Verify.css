@@ -1,0 +1,268 @@
+.tv-page {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tv-title {
+  margin: 0;
+  font-size: 20px;
+}
+
+/* BIG SCAN BUTTON */
+.tv-scan-btn {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 18px 16px;
+  border: none;
+  border-radius: 14px;
+  background: #1d4ed8;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tv-scan-btn span {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tv-scan-btn b {
+  font-size: 17px;
+}
+
+.tv-scan-btn small {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+/* CAMERA */
+.tv-scanner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #000;
+}
+
+.tv-scanner video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+.tv-scanner-hint {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  color: #fff;
+  font-size: 13px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.tv-cancel {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.92);
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* MESSAGES */
+.tv-alert {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 14px;
+}
+
+.tv-alert svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.tv-alert p {
+  margin: 0;
+}
+
+.tv-error {
+  margin: 8px 0 0;
+  color: #b91c1c;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* CARDS */
+.tv-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.tv-label {
+  display: block;
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #64748b;
+}
+
+.tv-muted {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+/* SEARCH BOX */
+.tv-search {
+  display: flex;
+  gap: 8px;
+}
+
+.tv-search input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  padding: 0 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 16px; /* 16px stops phones from zooming in */
+  text-transform: uppercase;
+}
+
+.tv-search input:focus {
+  outline: none;
+  border-color: #1d4ed8;
+}
+
+.tv-search button {
+  width: 52px;
+  border: none;
+  border-radius: 10px;
+  background: #0f172a;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* NOT FOUND */
+.tv-notfound {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  font-size: 14px;
+  color: #7f1d1d;
+}
+
+.tv-notfound p {
+  margin: 0 0 8px;
+}
+
+.tv-notfound-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.tv-report-btn {
+  display: block;
+  padding: 10px;
+  border-radius: 10px;
+  background: #b91c1c;
+  color: #fff;
+  text-align: center;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* RESULT AND RECENT LISTS */
+.tv-results,
+.tv-recent {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.tv-results button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 0;
+  border: none;
+  border-top: 1px solid #f1f5f9;
+  background: none;
+  text-align: left;
+  color: #0f172a;
+  cursor: pointer;
+}
+
+.tv-results button > span:first-child,
+.tv-recent li > span:first-child {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.tv-results small,
+.tv-recent small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.tv-recent li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid #f1f5f9;
+  font-size: 14px;
+}
+
+.tv-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tv-ok {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.tv-warn {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.tv-bad {
+  background: #fee2e2;
+  color: #b91c1c;
+}

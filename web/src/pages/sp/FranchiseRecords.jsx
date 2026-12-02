@@ -1,15 +1,29 @@
 import { useEffect, useState } from "react";
-import { Search, Save, FilePlus, ArrowDownToLine, Wrench } from "lucide-react";
+import {
+  Search,
+  Save,
+  FilePlus,
+  ArrowDownToLine,
+  Wrench,
+  Archive,
+  ArchiveRestore,
+  History,
+  QrCode,
+  X,
+} from "lucide-react";
+import { api, ZONES, formatDateTime } from "../../api";
+import QrCodeModal from "./QrCodeModal";
 import "./FranchiseRecords.css";
 
-const API_URL = "http://localhost:3000";
-
-const ZONES = ["Zone I-A", "Zone I-B", "Zone II", "Zone III", "Zone IV"];
+// Statuses SP can pick in the form. "Expired" is automatic (expiration
+// date has passed) and "Archived" is set with the Archive button.
 const STATUSES = ["Registered", "Dropped"];
+const TABS = ["Registered", "Expired", "Dropped", "Archived"];
 
 // Every box in the form. To add a field later, add one line here
 // (and the matching column in the database and backend).
 const formFields = [
+  { name: "case_no", label: "Case No." },
   { name: "sticker_no", label: "Sticker No. (2023)" },
   { name: "operator_name", label: "Operator Name", required: true },
   { name: "new_mtop", label: "New MTOP" },
@@ -48,6 +62,9 @@ const emptyForm = Object.fromEntries(
 const toForm = (record) =>
   Object.fromEntries(formFields.map((f) => [f.name, record[f.name] ?? ""]));
 
+// Status shown on the badge
+const badgeStatus = (r) => (r.is_archived ? "Archived" : r.display_status);
+
 export default function FranchiseRecords() {
   const [records, setRecords] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -58,9 +75,12 @@ export default function FranchiseRecords() {
   const [search, setSearch] = useState("");
 
   const [form, setForm] = useState(emptyForm);
-  const [selectedId, setSelectedId] = useState(null);
+  const [selected, setSelected] = useState(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState(null);
+
+  const [history, setHistory] = useState(null); // null = panel closed
+  const [showQr, setShowQr] = useState(false);
 
   // Load the list from the database (waits 300ms after typing stops)
   useEffect(() => {
@@ -72,21 +92,12 @@ export default function FranchiseRecords() {
       if (zoneFilter) params.set("zone", zoneFilter);
       if (search.trim()) params.set("search", search.trim());
 
-      fetch(`${API_URL}/api/franchises?${params.toString()}`)
-        .then((res) => {
-          if (!res.ok) throw new Error("Request failed");
-          return res.json();
-        })
+      api(`/api/franchises?${params.toString()}`)
         .then((data) => {
           if (!ignore) setRecords(data);
         })
-        .catch(() => {
-          if (!ignore) {
-            setMessage({
-              type: "error",
-              text: "Could not reach the server. Check the backend and MySQL.",
-            });
-          }
+        .catch((err) => {
+          if (!ignore) setMessage({ type: "error", text: err.message });
         })
         .finally(() => {
           if (!ignore) setLoading(false);
@@ -110,12 +121,20 @@ export default function FranchiseRecords() {
 
   const clearForm = () => {
     setForm(emptyForm);
-    setSelectedId(null);
+    setSelected(null);
   };
 
   const selectRecord = (record) => {
-    setSelectedId(record.id);
+    setSelected(record);
     setForm(toForm(record));
+  };
+
+  const reload = () => setReloadKey((k) => k + 1);
+
+  const needsSelection = () => {
+    if (selected) return false;
+    showMessage("error", "Select a record from the list first.");
+    return true;
   };
 
   // Save Record: creates a new record, or updates the selected one
@@ -126,49 +145,38 @@ export default function FranchiseRecords() {
       showMessage("error", "Operator name is required.");
       return;
     }
+    if (selected?.is_archived) {
+      showMessage("error", "Restore this record before editing it.");
+      return;
+    }
 
     setSaving(true);
     try {
-      const url = selectedId
-        ? `${API_URL}/api/franchises/${selectedId}`
-        : `${API_URL}/api/franchises`;
-
-      const res = await fetch(url, {
-        method: selectedId ? "PUT" : "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const data = await res.json();
-
-      if (!res.ok) {
-        showMessage("error", data.error || "Could not save the record.");
-        return;
-      }
-
-      showMessage("success", selectedId ? "Record updated." : "Record saved.");
+      const data = await api(
+        selected ? `/api/franchises/${selected.id}` : "/api/franchises",
+        {
+          method: selected ? "PUT" : "POST",
+          body: JSON.stringify(payload),
+        },
+      );
+      showMessage("success", selected ? data.message + "." : "Record saved.");
       clearForm();
-      setReloadKey((k) => k + 1);
-    } catch {
-      showMessage("error", "Could not reach the server.");
+      reload();
+    } catch (err) {
+      showMessage("error", err.message);
     } finally {
       setSaving(false);
     }
   };
 
   const handleDropping = () => {
-    if (!selectedId) {
-      showMessage("error", "Select a record from the list first.");
-      return;
-    }
+    if (needsSelection()) return;
     if (!window.confirm("Mark this franchise as Dropped?")) return;
     saveRecord({ vehicle_status: "Dropped" });
   };
 
   const handleChangeMotor = () => {
-    if (!selectedId) {
-      showMessage("error", "Select a record from the list first.");
-      return;
-    }
+    if (needsSelection()) return;
     setForm({
       ...form,
       prev_motor_no: form.motor_no,
@@ -182,6 +190,46 @@ export default function FranchiseRecords() {
     );
   };
 
+  // Archive (or restore) the selected record. Archived records are kept
+  // for reference but hidden from the active lists.
+  const handleArchive = async () => {
+    if (needsSelection()) return;
+    const archiving = !selected.is_archived;
+
+    let reason = null;
+    if (archiving) {
+      reason = window.prompt(
+        `Archive the record of ${selected.operator_name}?\nReason (optional):`,
+      );
+      if (reason === null) return; // clicked Cancel
+    } else if (!window.confirm(`Restore the record of ${selected.operator_name}?`)) {
+      return;
+    }
+
+    try {
+      const data = await api(`/api/franchises/${selected.id}/archive`, {
+        method: "PATCH",
+        body: JSON.stringify({ archived: archiving, reason }),
+      });
+      showMessage("success", data.message + ".");
+      clearForm();
+      reload();
+    } catch (err) {
+      showMessage("error", err.message);
+    }
+  };
+
+  const openHistory = async () => {
+    if (needsSelection()) return;
+    setHistory([]);
+    try {
+      setHistory(await api(`/api/franchises/${selected.id}/history`));
+    } catch (err) {
+      setHistory(null);
+      showMessage("error", err.message);
+    }
+  };
+
   return (
     <div className="fr-page">
       {/* TOP: title and action buttons */}
@@ -191,7 +239,7 @@ export default function FranchiseRecords() {
           <button
             className="fr-btn fr-btn-primary"
             onClick={() => saveRecord()}
-            disabled={saving}
+            disabled={saving || Boolean(selected?.is_archived)}
           >
             <Save size={18} />
             {saving ? "Saving..." : "Save Record"}
@@ -200,19 +248,55 @@ export default function FranchiseRecords() {
             <FilePlus size={18} />
             New Record
           </button>
-          <button className="fr-btn fr-btn-danger" onClick={handleDropping}>
+          <button
+            className="fr-btn fr-btn-danger"
+            onClick={handleDropping}
+            disabled={Boolean(selected?.is_archived)}
+          >
             <ArrowDownToLine size={18} />
             Dropping
           </button>
-          <button className="fr-btn" onClick={handleChangeMotor}>
+          <button
+            className="fr-btn"
+            onClick={handleChangeMotor}
+            disabled={Boolean(selected?.is_archived)}
+          >
             <Wrench size={18} />
             Change Motor
+          </button>
+          <button className="fr-btn" onClick={handleArchive}>
+            {selected?.is_archived ? (
+              <ArchiveRestore size={18} />
+            ) : (
+              <Archive size={18} />
+            )}
+            {selected?.is_archived ? "Restore" : "Archive"}
+          </button>
+          <button className="fr-btn" onClick={openHistory}>
+            <History size={18} />
+            History
+          </button>
+          <button
+            className="fr-btn"
+            onClick={() => !needsSelection() && setShowQr(true)}
+            disabled={Boolean(selected?.is_archived)}
+          >
+            <QrCode size={18} />
+            QR Code
           </button>
         </div>
       </div>
 
       {/* MIDDLE: the information form */}
       <div className="fr-form-card">
+        {selected && (
+          <p className="fr-editing">
+            Editing: <b>{selected.operator_name}</b>
+            <span className={`fr-badge fr-badge-${badgeStatus(selected).toLowerCase()}`}>
+              {badgeStatus(selected)}
+            </span>
+          </p>
+        )}
         <div className="fr-form-grid">
           {formFields.map((f) => (
             <div key={f.name} className={`fr-field ${f.wide ? "fr-wide" : ""}`}>
@@ -254,11 +338,14 @@ export default function FranchiseRecords() {
       <div className="fr-results">
         <div className="fr-results-bar">
           <div className="fr-tabs">
-            {STATUSES.map((s) => (
+            {TABS.map((s) => (
               <button
                 key={s}
                 className={`fr-tab ${statusTab === s ? "active" : ""}`}
-                onClick={() => setStatusTab(s)}
+                onClick={() => {
+                  setStatusTab(s);
+                  clearForm();
+                }}
               >
                 {s}
               </button>
@@ -329,7 +416,7 @@ export default function FranchiseRecords() {
                 records.map((r) => (
                   <tr
                     key={r.id}
-                    className={r.id === selectedId ? "fr-row-selected" : ""}
+                    className={r.id === selected?.id ? "fr-row-selected" : ""}
                     onClick={() => selectRecord(r)}
                   >
                     <td>{r.sticker_no || "-"}</td>
@@ -341,9 +428,9 @@ export default function FranchiseRecords() {
                     <td>{r.zone || "-"}</td>
                     <td>
                       <span
-                        className={`fr-badge fr-badge-${r.vehicle_status.toLowerCase()}`}
+                        className={`fr-badge fr-badge-${badgeStatus(r).toLowerCase()}`}
                       >
-                        {r.vehicle_status}
+                        {badgeStatus(r)}
                       </span>
                     </td>
                     <td>{r.expiration_date || "-"}</td>
@@ -354,6 +441,46 @@ export default function FranchiseRecords() {
           </table>
         </div>
       </div>
+
+      {showQr && selected && (
+        <QrCodeModal record={selected} onClose={() => setShowQr(false)} />
+      )}
+
+      {/* EDIT HISTORY PANEL */}
+      {history && (
+        <div className="fr-overlay" onClick={() => setHistory(null)}>
+          <div className="fr-modal" onClick={(e) => e.stopPropagation()}>
+            <div className="fr-modal-head">
+              <h2>Edit History: {selected?.operator_name}</h2>
+              <button className="fr-icon-btn" onClick={() => setHistory(null)}>
+                <X size={20} />
+              </button>
+            </div>
+            <div className="fr-modal-body">
+              {history.length === 0 ? (
+                <p className="fr-empty">No history yet.</p>
+              ) : (
+                <ul className="fr-history">
+                  {history.map((h) => (
+                    <li key={h.id}>
+                      <div className="fr-history-top">
+                        <span className={`fr-action fr-action-${h.action.split(" ")[0].toLowerCase()}`}>
+                          {h.action}
+                        </span>
+                        <span className="fr-history-when">
+                          {formatDateTime(h.created_at)}
+                          {h.performed_by && ` · ${h.performed_by}`}
+                        </span>
+                      </div>
+                      {h.details && <pre className="fr-history-details">{h.details}</pre>}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

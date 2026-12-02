@@ -122,7 +122,7 @@
 }
 
 .fr-wide {
-  grid-column: span 5;
+  grid-column: span 4;
 }
 
 /* RESULTS */
@@ -309,6 +309,132 @@
   color: #b91c1c;
 }
 
+.fr-badge-expired {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.fr-badge-archived {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.fr-editing {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 10px;
+  font-size: 14px;
+  color: #475569;
+}
+
+/* EDIT HISTORY PANEL */
+.fr-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.fr-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.fr-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.fr-modal-head h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.fr-icon-btn {
+  display: flex;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.fr-modal-body {
+  overflow-y: auto;
+  padding: 8px 16px 16px;
+}
+
+.fr-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.fr-history li {
+  padding: 12px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.fr-history-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fr-history-when {
+  font-size: 12px;
+  color: #64748b;
+}
+
+.fr-history-details {
+  margin: 6px 0 0;
+  font-family: inherit;
+  font-size: 13px;
+  color: #334155;
+  white-space: pre-wrap;
+}
+
+.fr-action {
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  background: #e0e7ff;
+  color: #3730a3;
+}
+
+.fr-action-created,
+.fr-action-restored {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.fr-action-status {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.fr-action-archived {
+  background: #e2e8f0;
+  color: #475569;
+}
+
 /* SMALLER SCREENS */
 @media (max-width: 1200px) {
   .fr-form-grid {
@@ -316,7 +442,7 @@
   }
 
   .fr-wide {
-    grid-column: span 3;
+    grid-column: span 4;
   }
 }
 

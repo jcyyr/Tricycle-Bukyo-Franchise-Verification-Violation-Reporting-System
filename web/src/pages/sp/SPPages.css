@@ -1,0 +1,391 @@
+/* Shared styles for the SP Dashboard, Violation Evaluation and Reports pages */
+
+.spx-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.spx-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.spx-title {
+  margin: 0;
+  font-size: 22px;
+}
+
+.spx-sub {
+  margin: 2px 0 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.spx-card {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.spx-card-title {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.spx-msg {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* STAT CARDS */
+.spx-stats {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.spx-stat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.spx-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 10px;
+}
+
+.spx-stat-label {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.spx-stat-value {
+  margin: 2px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.spx-tone-blue { background: #dbeafe; color: #1d4ed8; }
+.spx-tone-green { background: #dcfce7; color: #15803d; }
+.spx-tone-amber { background: #fef3c7; color: #b45309; }
+.spx-tone-red { background: #fee2e2; color: #b91c1c; }
+.spx-tone-gray { background: #e2e8f0; color: #475569; }
+.spx-tone-purple { background: #ede9fe; color: #6d28d9; }
+
+.spx-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* LISTS */
+.spx-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.spx-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 14px;
+}
+
+.spx-list li:last-child {
+  border-bottom: none;
+}
+
+.spx-muted {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.spx-empty {
+  margin: 0;
+  padding: 20px 0;
+  text-align: center;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* FILTER BAR */
+.spx-filters {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.spx-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.spx-field label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.spx-field input,
+.spx-field select {
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.spx-field input:focus,
+.spx-field select:focus {
+  outline: none;
+  border-color: #1d4ed8;
+}
+
+.spx-grow {
+  flex: 1;
+  min-width: 200px;
+}
+
+.spx-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.spx-btn:hover {
+  background: #f8fafc;
+}
+
+.spx-btn-primary {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+}
+
+.spx-btn-primary:hover {
+  background: #1e40af;
+}
+
+/* TABLES */
+.spx-table-wrap {
+  overflow-x: auto;
+}
+
+.spx-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.spx-table th {
+  background: #f8fafc;
+  text-align: left;
+  padding: 10px 12px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.spx-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: top;
+}
+
+.spx-table tr.spx-click {
+  cursor: pointer;
+}
+
+.spx-table tr.spx-click:hover {
+  background: #f8fafc;
+}
+
+.spx-num {
+  text-align: right !important;
+}
+
+.spx-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* DETAIL PANEL */
+.spx-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.spx-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.spx-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.spx-modal-head h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.spx-details {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 8px 12px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.spx-details dt {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.spx-details dd {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.spx-photo {
+  width: 100%;
+  margin-top: 12px;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+/* REPORT HEADER (shows on paper) */
+.spx-report-head {
+  text-align: center;
+  margin-bottom: 12px;
+}
+
+.spx-report-head h2 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.spx-report-head p {
+  margin: 2px 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+/* SMALLER SCREENS */
+@media (max-width: 1200px) {
+  .spx-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .spx-two {
+    grid-template-columns: 1fr;
+  }
+
+  .spx-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* PRINTING: only the report shows on paper */
+@media print {
+  .sp-sidebar,
+  .sp-topbar,
+  .spx-no-print {
+    display: none !important;
+  }
+
+  .sp-layout,
+  .sp-main,
+  .sp-content {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+
+  .spx-card {
+    border: none;
+    padding: 0;
+  }
+
+  .spx-table {
+    font-size: 11px;
+  }
+
+  .spx-table th,
+  .spx-table td {
+    padding: 5px 6px;
+    border: 1px solid #cbd5e1;
+  }
+
+  .spx-table tr {
+    break-inside: avoid;
+  }
+}

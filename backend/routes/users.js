@@ -9,6 +9,7 @@ const router = express.Router();
 router.post("/", async (req, res) => {
   try {
     const { full_name, employee_id, role, password } = req.body;
+    const email = String(req.body.email || "").trim().toLowerCase() || null;
     const roles = ["admin", "sp_personnel", "tops_officer", "treasury"];
 
     if (!full_name || !employee_id || !password) {
@@ -28,15 +29,17 @@ router.post("/", async (req, res) => {
     const password_hash = await bcrypt.hash(password, 10);
 
     const [result] = await pool.query(
-      `INSERT INTO users (full_name, employee_id, password_hash, role)
-       VALUES (?, ?, ?, ?)`,
-      [full_name.trim(), employee_id.trim(), password_hash, role],
+      `INSERT INTO users (full_name, employee_id, email, password_hash, role)
+       VALUES (?, ?, ?, ?, ?)`,
+      [full_name.trim(), employee_id.trim(), email, password_hash, role],
     );
 
     res.status(201).json({ id: result.insertId, message: "Account created" });
   } catch (err) {
     if (err.code === "ER_DUP_ENTRY") {
-      return res.status(409).json({ error: "That ID number already exists." });
+      return res
+        .status(409)
+        .json({ error: "That ID number or email already exists." });
     }
     res.status(500).json({ error: err.message });
   }

@@ -1,0 +1,137 @@
+.qr-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.qr-modal {
+  width: 100%;
+  max-width: 420px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #fff;
+  border-radius: 14px;
+  padding: 16px;
+  text-align: center;
+}
+
+.qr-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.qr-head h2 {
+  margin: 0;
+  font-size: 17px;
+}
+
+.qr-close {
+  display: flex;
+  border: none;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+}
+
+.qr-name {
+  margin: 0;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.qr-sub {
+  margin: 2px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.qr-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 260px;
+  margin: 12px 0;
+}
+
+.qr-image img {
+  width: 240px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.qr-error {
+  color: #b91c1c;
+  font-weight: 600;
+}
+
+.qr-link {
+  margin: 0 0 8px;
+  font-size: 12px;
+  color: #64748b;
+  word-break: break-all;
+}
+
+.qr-warn {
+  margin: 0 0 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 12px;
+  text-align: left;
+}
+
+.qr-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.qr-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  color: #0f172a;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.qr-btn:hover {
+  background: #f8fafc;
+}
+
+.qr-btn-primary {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #fff;
+}
+
+.qr-btn-primary:hover {
+  background: #1e40af;
+}
+
+.qr-btn-danger {
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.qr-btn:disabled,
+.qr-disabled {
+  opacity: 0.6;
+  pointer-events: none;
+}

@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { getUser, endSession, initials } from "../auth";
 import {
   LayoutDashboard,
   FolderOpen,
@@ -24,6 +25,13 @@ const menuItems = [
 
 export default function SPLayout() {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
+  const user = getUser();
+
+  const handleLogout = () => {
+    endSession();
+    navigate("/login", { replace: true });
+  };
 
   return (
     <div className="sp-layout">
@@ -54,7 +62,7 @@ export default function SPLayout() {
           ))}
         </nav>
 
-        <button className="sp-logout">
+        <button className="sp-logout" onClick={handleLogout}>
           <LogOut size={20} />
           Log out
         </button>
@@ -66,9 +74,9 @@ export default function SPLayout() {
             <Menu size={24} />
           </button>
           <div className="sp-user">
-            <div className="sp-avatar">SP</div>
+            <div className="sp-avatar">{initials(user?.full_name)}</div>
             <div>
-              <p className="sp-user-name">SP Personnel</p>
+              <p className="sp-user-name">{user?.full_name}</p>
               <p className="sp-user-role">Sangguniang Panlungsod</p>
             </div>
           </div>

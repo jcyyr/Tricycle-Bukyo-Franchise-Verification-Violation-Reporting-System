@@ -14,6 +14,7 @@ import {
   LogOut,
   Menu,
 } from "lucide-react";
+import { getUser, endSession, initials } from "../auth";
 import "./TreasuryLayout.css";
 
 const dashboardLink = {
@@ -53,15 +54,11 @@ function SideLink({ to, label, icon: Icon, onClick }) {
   );
 }
 
-// Sample account details shown in the dropdown. Replace with the
-// logged-in user once login is connected.
-const user = {
-  name: "Treasury Personnel",
-  email: "treasury@tagaytayfranchise.demo",
-};
 
 export default function TreasuryLayout() {
   const [open, setOpen] = useState(false);
+  const account = getUser();
+  const user = { name: account?.full_name, email: account?.email };
   const [menuOpen, setMenuOpen] = useState(false);
   const navigate = useNavigate();
   const close = () => setOpen(false);
@@ -69,7 +66,8 @@ export default function TreasuryLayout() {
 
   const handleLogout = () => {
     closeMenu();
-    navigate("/login");
+    endSession();
+    navigate("/login", { replace: true });
   };
 
   return (
@@ -96,7 +94,7 @@ export default function TreasuryLayout() {
           </NavLink>
           <div className="tr-user-wrap">
             <button className="tr-user" onClick={() => setMenuOpen(!menuOpen)}>
-              <div className="tr-avatar">T</div>
+              <div className="tr-avatar">{initials(user.name)}</div>
               <div className="tr-user-text">
                 <p className="tr-user-name">{user.name}</p>
                 <p className="tr-user-role">Treasury Personnel</p>
