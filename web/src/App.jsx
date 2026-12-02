@@ -1,7 +1,9 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import RequireRole from "./RequireRole";
 import Login from "./pages/auth/Login";
-import AdminHome from "./pages/admin/AdminHome";
+import AdminLayout from "./layouts/AdminLayout";
+import AdminDashboard from "./pages/admin/Dashboard";
+import UserManagement from "./pages/admin/UserManagement";
 import SPLayout from "./layouts/SPLayout";
 import TOPSLayout from "./layouts/TOPSLayout";
 import TreasuryLayout from "./layouts/TreasuryLayout";
@@ -33,10 +35,23 @@ function App() {
           path="/admin"
           element={
             <RequireRole roles={["admin"]}>
-              <AdminHome />
+              <AdminLayout />
             </RequireRole>
           }
-        />
+        >
+          <Route index element={<Navigate to="/admin/dashboard" replace />} />
+          <Route path="dashboard" element={<AdminDashboard />} />
+          <Route path="users" element={<UserManagement />} />
+          <Route path="accounts" element={<ComingSoon title="Account Management" />} />
+          <Route path="activity" element={<ComingSoon title="Activity / History" />} />
+          <Route path="audit-logs" element={<ComingSoon title="Audit Logs" />} />
+          <Route path="system" element={<ComingSoon title="System Monitoring" />} />
+          <Route path="violations" element={<ComingSoon title="Violation Monitoring" />} />
+          <Route path="security" element={<ComingSoon title="Security / Configuration" />} />
+          <Route path="account" element={<ComingSoon title="Account / Profile" />} />
+          <Route path="password" element={<ComingSoon title="Change Password" />} />
+          <Route path="about" element={<ComingSoon title="About" />} />
+        </Route>
 
         <Route
           path="/sp"

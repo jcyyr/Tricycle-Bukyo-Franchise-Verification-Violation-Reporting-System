@@ -6,7 +6,7 @@
 const KEY = "user";
 
 export const ROLE_INFO = {
-  admin: { home: "/admin", label: "System Administrator" },
+  admin: { home: "/admin/dashboard", label: "System Administrator" },
   sp_personnel: { home: "/sp/dashboard", label: "SP Personnel" },
   tops_officer: { home: "/tops/home", label: "TOPS Officer" },
   treasury: { home: "/treasury/dashboard", label: "Treasury Personnel" },

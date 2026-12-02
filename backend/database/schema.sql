@@ -127,3 +127,13 @@ CREATE TABLE IF NOT EXISTS violation_reports (
   FOREIGN KEY (franchise_id) REFERENCES franchises(id) ON DELETE SET NULL,
   FOREIGN KEY (officer_id) REFERENCES users(id) ON DELETE SET NULL
 );
+
+-- Payment state of a violation, set by Treasury during Payment Settlement.
+-- Unpaid -> Partially Paid -> Paid. Shown on the System Administrator dashboard.
+ALTER TABLE violation_reports
+  ADD COLUMN IF NOT EXISTS payment_status VARCHAR(20) NOT NULL DEFAULT 'Unpaid' AFTER status;
+
+-- Office the account belongs to, shown in User Management.
+-- Empty = taken from the role (see backend/routes/users.js).
+ALTER TABLE users
+  ADD COLUMN IF NOT EXISTS department VARCHAR(80) NULL AFTER role;

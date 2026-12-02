@@ -1,0 +1,251 @@
+.adx {
+  max-width: 1200px;
+}
+
+.adx-crumb {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.adx-crumb span {
+  margin: 0 4px;
+  color: #cbd5e1;
+}
+
+.adx-crumb strong {
+  color: #0f172a;
+  font-weight: 500;
+}
+
+.adx-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.adx-head h1 {
+  margin: 0 0 6px;
+  font-size: 24px;
+  color: #0f172a;
+}
+
+.adx-head p {
+  margin: 0;
+  font-size: 14px;
+  color: #64748b;
+}
+
+.adx-primary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.adx-primary:hover {
+  background: #1d4ed8;
+}
+
+.adx-error {
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+/* TOP STAT CARDS */
+.adx-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.adx-stat {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.adx-stat-label {
+  margin: 0 0 12px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #475569;
+}
+
+.adx-stat-value {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.adx-stat-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+}
+
+/* Colour tones shared by icons and labels */
+.adx-stat-icon.blue,
+.adx-status-icon.blue { background: #eff6ff; color: #2563eb; }
+.adx-stat-icon.green,
+.adx-status-icon.green { background: #ecfdf5; color: #059669; }
+.adx-stat-icon.red,
+.adx-status-icon.red { background: #fef2f2; color: #dc2626; }
+
+.adx-row-label.blue svg { color: #2563eb; }
+.adx-row-label.green svg { color: #059669; }
+.adx-row-label.red svg { color: #dc2626; }
+.adx-row-label.orange svg { color: #ea580c; }
+
+/* PANELS */
+.adx-panels {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.adx-panel {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.adx-panel-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #475569;
+}
+
+.adx-panel-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.adx-panel-sub {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.adx-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+}
+
+.adx-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.adx-row strong {
+  font-size: 17px;
+}
+
+.adx-row-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.adx-row-link {
+  text-decoration: none;
+  color: #2563eb;
+}
+
+.adx-row-link:hover {
+  background: #eff6ff;
+}
+
+.adx-row-link small {
+  font-size: 12px;
+}
+
+/* SYSTEM STATUS */
+.adx-status-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  padding: 18px;
+}
+
+.adx-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+
+.adx-status-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.adx-status-label {
+  flex: 1;
+  font-size: 14px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.adx-status-text {
+  font-size: 12px;
+}
+
+.adx-status-text.green { color: #059669; }
+.adx-status-text.blue { color: #2563eb; }
+.adx-status-text.red { color: #dc2626; }
+
+@media (max-width: 1100px) {
+  .adx-stats { grid-template-columns: repeat(2, 1fr); }
+  .adx-panels,
+  .adx-status-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 700px) {
+  .adx-head { flex-direction: column; }
+  .adx-stats,
+  .adx-panels,
+  .adx-status-grid { grid-template-columns: 1fr; }
+}

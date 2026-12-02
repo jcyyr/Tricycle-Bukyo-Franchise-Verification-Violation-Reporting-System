@@ -27,6 +27,7 @@ const { requireAuth } = require("./middleware/auth");
 
 app.use("/api/auth", require("./routes/auth")); // login is open to everyone
 app.use("/api/users", requireAuth("admin"), require("./routes/users"));
+app.use("/api/admin", requireAuth("admin"), require("./routes/admin"));
 app.use(
   "/api/franchises",
   requireAuth("sp_personnel", "admin"),

@@ -1,0 +1,272 @@
+.ad-layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: #f8fafc;
+  color: #0f172a;
+  color-scheme: light;
+}
+
+/* TOP BAR */
+.ad-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  padding: 0 20px;
+  background: #fff;
+  border-bottom: 1px solid #e2e8f0;
+  flex-shrink: 0;
+}
+
+.ad-topbar-left,
+.ad-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ad-topbar-right {
+  gap: 20px;
+}
+
+.ad-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #0f172a;
+}
+
+.ad-brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  display: grid;
+  place-items: center;
+}
+
+.ad-brand-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.ad-brand-sub {
+  margin: 1px 0 0;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.ad-about {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: #64748b;
+  text-decoration: none;
+}
+
+.ad-user-wrap {
+  position: relative;
+}
+
+.ad-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #64748b;
+  text-align: left;
+}
+
+.ad-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #dbeafe;
+  color: #1d4ed8;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ad-user-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.ad-user-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.ad-user-role {
+  font-size: 11px;
+  color: #64748b;
+}
+
+.ad-user-menu {
+  position: absolute;
+  right: 0;
+  top: 42px;
+  min-width: 160px;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  padding: 6px;
+  z-index: 30;
+}
+
+.ad-user-menu button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border: none;
+  background: none;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #dc2626;
+  cursor: pointer;
+}
+
+.ad-user-menu button:hover {
+  background: #fef2f2;
+}
+
+/* BODY */
+.ad-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.ad-sidebar {
+  width: 238px;
+  flex-shrink: 0;
+  background: #fff;
+  border-right: 1px solid #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.ad-role {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 14px;
+  border-bottom: 1px solid #e2e8f0;
+  color: #2563eb;
+}
+
+.ad-role-name {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.ad-role-sub {
+  margin: 1px 0 0;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.ad-nav {
+  flex: 1;
+  padding: 10px;
+}
+
+.ad-section {
+  margin-bottom: 10px;
+}
+
+.ad-section-title {
+  margin: 14px 10px 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.ad-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  font-size: 14px;
+  font-family: inherit;
+  color: #475569;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ad-link:hover {
+  background: #f1f5f9;
+}
+
+.ad-link.active {
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 600;
+}
+
+.ad-bottom {
+  border-top: 1px solid #e2e8f0;
+  padding: 10px;
+}
+
+.ad-logout {
+  color: #dc2626;
+}
+
+.ad-content {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 28px 40px;
+}
+
+@media (max-width: 900px) {
+  .ad-menu-btn {
+    display: block;
+  }
+
+  .ad-user-text,
+  .ad-about {
+    display: none;
+  }
+
+  .ad-sidebar {
+    position: fixed;
+    top: 56px;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    transform: translateX(-100%);
+    transition: transform 0.2s;
+  }
+
+  .ad-sidebar.open {
+    transform: none;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+  }
+
+  .ad-content {
+    padding: 18px 16px 32px;
+  }
+}
